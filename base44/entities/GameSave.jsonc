@@ -9,6 +9,9 @@
     "data": {
       "type": "object",
       "properties": {
+        "savedAt": {
+          "type": "number"
+        },
         "zone": {
           "type": "string"
         },
