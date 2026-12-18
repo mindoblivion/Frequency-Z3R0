@@ -5,6 +5,7 @@
 import { base44 } from "@/api/base44Client";
 import { getState, subscribe } from "./store";
 import { playerPosition } from "./playerRef";
+import { chooseNewestSave } from "./saveVersion";
 
 const SLOT = "main";
 const AUTOSAVE_MS = 60000;
@@ -20,6 +21,7 @@ const snapshot = () => {
   const s = getState();
   const p = playerPosition.current;
   return {
+    savedAt: Date.now(),
     zone: s.zone,
     position: { x: p.x, z: p.z, yaw: p.yaw || 0 },
     stats: s.stats,
@@ -111,6 +113,19 @@ export async function saveGame() {
 
 // Returns the saved snapshot, or null for a fresh game.
 export async function loadSave() {
+  // Read the recovery copy first. A previous database outage may have left it
+  // newer than the cloud record, so never blindly prefer any cloud result.
+  let localSave = null;
+  try {
+    const local = localStorage.getItem(LOCAL_KEY);
+    if (local) {
+      const parsed = JSON.parse(local);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) localSave = parsed;
+    }
+  } catch {
+    // localStorage unavailable or malformed — try the authenticated copy.
+  }
+
   // Auth service outages must not make an existing local save look like a new game.
   let authed = false;
   try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
@@ -118,20 +133,13 @@ export async function loadSave() {
     try {
       const uid = await getUserId();
       const list = await base44.entities.GameSave.filter({ slot: SLOT, created_by_id: uid }, "-updated_date", 5);
-      if (list[0]) return list[0].data;
+      return chooseNewestSave(localSave, list[0]?.data || null);
     } catch {
-      // DB read failed — fall through to localStorage
+      // DB read failed — return the recovery copy below.
     }
   }
 
-  // Local fallback
-  try {
-    const local = localStorage.getItem(LOCAL_KEY);
-    if (local) return JSON.parse(local);
-  } catch {
-    // localStorage unavailable
-  }
-  return null;
+  return localSave;
 }
 
 // Detect store changes immediately and mutable player-position changes on the
