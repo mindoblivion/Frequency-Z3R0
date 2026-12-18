@@ -119,27 +119,52 @@ export async function loadSave() {
   return null;
 }
 
-// Marks dirty whenever quests, reputation, or completion flags change,
-// then flushes on the periodic timer once it's safe to save.
+// Detect store changes immediately and mutable player-position changes on the
+// periodic tick. Flush on background/pagehide so recent movement and survival
+// state are not lost when Android suspends or destroys the WebView.
 export function initPersistence() {
   if (started) return;
   started = true;
-  subscribe(() => {
+
+  const signature = () => {
     const s = getState();
-    const sig = JSON.stringify([s.quests, s.reputation, s.flags, s.inventory, s.party, s.perks, s.relationship, s.equipment, s.uiTier, s.modules, s.flask]);
+    const p = playerPosition.current;
+    return JSON.stringify([
+      s.zone, p.x, p.z, p.yaw || 0, s.stats, s.survival, s.hp, s.difficulty,
+      s.quests, s.reputation, s.flags, s.inventory, s.party, s.tutorial,
+      s.explored, s.upgradePoints, s.upgrades, s.attributePoints, s.skillPoints,
+      s.progression, s.perks, s.relationship, s.equipment, s.uiTier, s.modules, s.flask,
+    ]);
+  };
+  const syncDirty = () => {
+    const sig = signature();
     if (sig !== lastSig) {
       lastSig = sig;
       dirty = true;
     }
-  });
-  setInterval(async () => {
+  };
+  lastSig = signature();
+  subscribe(syncDirty);
+
+  const flush = async () => {
+    syncDirty(); // player position is mutable and may not notify the store
     if (!dirty) return;
     const s = getState();
-    if (s.combat || s.dialogue || s.paused) return;
+    if (s.combat || s.dialogue) return;
     try {
       await saveGame();
     } catch {
-      // keep playing; the dirty flag stays set and we retry next tick
+      // keep playing; the dirty flag stays set and the next flush retries
     }
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) flush();
+  });
+  window.addEventListener("pagehide", flush);
+
+  setInterval(async () => {
+    syncDirty();
+    await flush();
   }, AUTOSAVE_MS);
 }
