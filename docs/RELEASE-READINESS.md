@@ -37,7 +37,7 @@
 
 - Added original procedural chiptune title and exploration themes using Web Audio. The Music and Master settings control the mix; the title theme waits for the intro cinematic to finish; combat ducks the gameplay theme below SFX.
 - A clean lockfile reinstall (`npm ci --ignore-scripts --prefer-offline`) succeeded in the Base44 sandbox. `npm run test:music`, `npm run lint`, and `npm run build` passed. `npm audit --audit-level=low` reports zero vulnerabilities after removing unused `react-quill-new`/`zod` dependencies, applying compatible transitive updates, and upgrading React Router to 7.18.8; the app's declarative routing API still builds. A Base44 checkpoint was created. A clean GitHub Actions run and physical Android test are still outstanding.
-- Hardened save fallback so an unavailable Base44 auth service falls back to the local save rather than treating an existing save as a new game. External runtime dependencies still include title art, intro video and player/Warden GLBs served from Base44 media URLs. See [ASSET-INVENTORY.md](ASSET-INVENTORY.md); localize and validate these assets before standalone Android packaging.
+- Hardened save fallback so an unavailable Base44 auth service falls back to the local save rather than treating an existing save as a new game. Autosave signatures now include mutable player position, survival, HP, progression and equipment state; background/pagehide events trigger a best-effort flush. External runtime dependencies still include title art, intro video and player/Warden GLBs served from Base44 media URLs. See [ASSET-INVENTORY.md](ASSET-INVENTORY.md); localize and validate these assets before standalone Android packaging.
 
 ## Source synchronization
 
