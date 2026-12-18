@@ -36,7 +36,7 @@
 ## Latest implementation update — December 18, 2026
 
 - Added original procedural chiptune title and exploration themes using Web Audio. The Music and Master settings control the mix; the title theme waits for the intro cinematic to finish; combat ducks the gameplay theme below SFX.
-- Base44 sandbox `npm run lint` and `npm run build` passed after the music implementation. A Base44 checkpoint was created. This has not yet been independently validated from a clean GitHub clone or on a physical Android device.
+- Base44 sandbox `npm run test:music`, `npm run lint`, and `npm run build` passed after the music implementation. The smoke test verifies distinct title/gameplay note sequences, mix control and teardown. A Base44 checkpoint was created. This has not yet been independently validated from a clean GitHub clone or on a physical Android device.
 - External runtime dependencies still include title art, intro video and player/Warden GLBs served from Base44 media URLs. See [ASSET-INVENTORY.md](ASSET-INVENTORY.md); localize and validate these assets before standalone Android packaging.
 
 ## Source synchronization
