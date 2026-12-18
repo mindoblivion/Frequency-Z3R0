@@ -42,20 +42,26 @@ export default function MusicLayer() {
   }, []);
 
   useEffect(() => {
-    const apply = () => music.setMix({
-      master: getSettings().audio.master / 100,
-      music: getSettings().audio.music / 100,
-      combat,
-      muted: introActive || (getSettings().audio.muteOnBackground && document.hidden),
-    });
+    const apply = (windowBlurred = false) => {
+      const audio = getSettings().audio;
+      music.setMix({
+        master: audio.master / 100,
+        music: audio.music / 100,
+        combat,
+        muted: introActive || (audio.muteOnBackground && (document.hidden || windowBlurred)),
+      });
+    };
+    const onBlur = () => apply(true);
+    const onFocus = () => apply(false);
+    const onVisibility = () => apply(false);
     apply();
-    document.addEventListener("visibilitychange", apply);
-    window.addEventListener("blur", apply);
-    window.addEventListener("focus", apply);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", onFocus);
     return () => {
-      document.removeEventListener("visibilitychange", apply);
-      window.removeEventListener("blur", apply);
-      window.removeEventListener("focus", apply);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
     };
   }, [combat, introActive, settings.audio.master, settings.audio.music, settings.audio.muteOnBackground]);
 
