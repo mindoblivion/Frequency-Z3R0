@@ -1,0 +1,50 @@
+# Frequency Z3R0 — release audit
+
+**Reviewed:** 2026-12-18  
+**Current disposition:** playable web prototype; not an Android or Google Play release candidate.
+
+## Verified in the Base44 source sandbox
+
+| Check | Result |
+|---|---|
+| `npm test` (music + persistence smoke) | Pass |
+| `npm run lint` | Pass |
+| `npm run build` | Pass |
+| `npm run typecheck` | Fails: broad pre-existing JS/JSX inference and React Three Fiber type diagnostics; isolate and reduce without suppressing genuine errors |
+| Clean clone / `npm ci` in GitHub | Not yet independently run |
+| Android packaging / AAB | Not present |
+| Physical-device acceptance | Not performed |
+| Play Console / production signing | Not started |
+
+## Fix landed in this audit
+
+The game wrote a local recovery snapshot before attempting the authenticated Base44 save, but load logic always preferred any cloud record that existed. If a cloud write failed and the player later reopened while authenticated, the older cloud record could overwrite the newer local recovery state. Snapshots now carry `savedAt`, and load selects the newer of the local and cloud copies. Legacy saves without timestamps remain compatible. Regression smoke coverage is included in `npm test`.
+
+## External runtime assets to localize before offline Android packaging
+
+These assets currently resolve from Base44-hosted media and must be copied into the standalone app's versioned `public/` assets (or a deliberate CDN strategy documented and tested) before an offline-capable Android build:
+
+- Title key art PNG — approximately 1.6 MB.
+- Intro cinematic MP4 — approximately 43.9 MB.
+- Player cyborg GLB — approximately 9.7 MB.
+- Warden/boss GLB — approximately 23.2 MB.
+- Google Fonts CSS import (Cinzel and Cormorant Garamond) — external runtime dependency; bundle or define a tested offline fallback.
+- One Wix-hosted image reference in the generic UI image component — verify whether it is reachable from the actual game route; remove or localize if used.
+
+All four primary Base44 media URLs returned HTTP 200 during this review, but that proves current reachability only, not durable ownership, offline availability, or license provenance. The assets total roughly 78 MB before compression/re-encoding; assess video resolution/bitrate and model texture payloads before bundling.
+
+## Remaining engineering gates
+
+1. Build a focused type-check strategy: first scope `checkJs` to maintained game modules, add explicit Three/Fiber ref and camera types, and avoid broad `any` or project-wide suppressions.
+2. Add automated tests for save/load migration, quest and ending progression, party combat/timed defense, inventory/equipment, and lifecycle behavior. Current automated coverage is only music and save-version selection smoke tests.
+3. Run a clean GitHub clone install and test/build pipeline when Actions capacity is available; current repo does not yet have independently evidenced CI results.
+4. Localize/version the runtime art, video, models, and fonts; verify all references in the production bundle.
+5. Decide Android wrapper and application ID, then add reproducible Gradle/Capacitor packaging and a non-production rehearsal build.
+6. Complete physical-device acceptance for touch, safe areas, WebGL performance/thermal behavior, app background/resume, offline save recovery, audio and video playback.
+7. Complete privacy/Data Safety, content rating, store artwork, production upload-key certificate matching, and Play Console closed-track checks.
+
+## Security and save handling
+
+- `GameSave` create/read/update/delete rules are owner-scoped by `created_by_id`.
+- Local save and settings use browser storage; verify quota/disabled-storage behavior on Android WebView and retain the cloud/local recovery contract.
+- No production signing credentials belong in the repository.
