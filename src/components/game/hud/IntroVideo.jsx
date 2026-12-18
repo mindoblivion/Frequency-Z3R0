@@ -22,6 +22,7 @@ export default function IntroVideo() {
   const finish = () => {
     if (fading || done) return;
     try { sessionStorage.setItem("fz_introSeen", "1"); } catch { /* sessionStorage unavailable */ }
+    window.dispatchEvent(new Event("frequency:intro-finished"));
     setFading(true);
     setTimeout(() => setDone(true), FADE_MS);
   };
