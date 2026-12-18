@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Wrist Unit UI tier variables — set dynamically by HUD root from tokens.
+       Defaults match Mk I (damaged but functional recovered cybernetic hardware). */
+    --hud-surface-rgb: 10, 20, 18;
+    --hud-surface-alpha: 0.92;
+    --hud-border-color: rgba(20, 184, 166, 0.45);
+    --hud-border-width: 1px;
+    --hud-blur: 12px;
+    --hud-glow-color: rgba(20, 184, 166, 0.1);
+    --hud-shadow-color: rgba(0, 0, 0, 0.55);
+    --hud-shadow-blur: 10px;
+    --hud-accent-primary: #39d0c0;
+    --hud-accent-secondary: #0d9488;
+    --hud-accent-warning: #f5b83d;
+    --hud-accent-danger: #e05a4e;
+    --hud-accent-highlight: #67e8f9;
+    --hud-text: rgba(45, 212, 191, 0.95);
+    --hud-text-secondary: rgba(45, 212, 191, 0.72);
+    --hud-text-muted: rgba(20, 184, 166, 0.5);
+    --hud-text-accent: rgba(103, 232, 249, 0.9);
+    --hud-text-warning: rgba(245, 184, 61, 0.95);
+    --hud-text-danger: rgba(224, 90, 78, 0.95);
+    --hud-scanline-opacity: 0.04;
+    --hud-wear: 0.4;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+/* --- HUD panel system: rugged, diegetic wasteland interface --- */
+
+/* Worn noise texture — very subtle teal-tinted fractal noise (5% opacity).
+   Applied as a background-image layer on top of the panel's bg-color. */
+.hud-texture {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0.05 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-repeat: repeat;
+}
+
+/* Layered panel: noise + subtle top highlight gradient for depth.
+   The gradient simulates light from above (rim-lit industrial surface). */
+.hud-panel {
+  background-color: rgba(var(--hud-surface-rgb), var(--hud-surface-alpha));
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 3%, transparent 8%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 4%, transparent 8%),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, var(--hud-scanline-opacity)) 2px, rgba(0, 0, 0, var(--hud-scanline-opacity)) 3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0.05 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  border: var(--hud-border-width) solid var(--hud-border-color);
+  backdrop-filter: blur(var(--hud-blur));
+  -webkit-backdrop-filter: blur(var(--hud-blur));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.15),
+    0 2px var(--hud-shadow-blur) var(--hud-shadow-color);
+}
+
+/* Drop shadow for larger overlays — use sparingly (filter can interfere
+   with backdrop-filter in some browsers, so only apply where blur isn't needed). */
+.hud-panel-shadow {
+  filter: drop-shadow(0 3px var(--hud-shadow-blur) var(--hud-shadow-color));
+}
+
+/* Subtle illuminated border glow for non-clipped elements (joystick, crosshair). */
+.hud-glow-teal {
+  box-shadow: 0 0 8px var(--hud-glow-color), inset 0 0 0 1px var(--hud-glow-color);
+}
+
+/* ── Text colors (tier-dependent instrumentation readout) ────────── */
+.hud-text { color: var(--hud-text); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.hud-text-secondary { color: var(--hud-text-secondary); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.hud-text-muted { color: var(--hud-text-muted); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
+.hud-text-accent { color: var(--hud-text-accent); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.hud-text-warning { color: var(--hud-text-warning); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.hud-text-danger { color: var(--hud-text-danger); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+
+/* ── Chip / button states ────────────────────────────────────────── */
+.hud-chip-active { border-color: var(--hud-accent-highlight); --bc: var(--hud-accent-highlight); color: var(--hud-text); }
+.hud-chip-default { color: var(--hud-text-secondary); }
+.hud-chip-default:hover { border-color: var(--hud-accent-highlight); --bc: var(--hud-accent-highlight); color: var(--hud-text); }
+
+.hud-btn-primary { border: 1px solid var(--hud-accent-primary); background-color: rgba(var(--hud-surface-rgb), 0.5); color: var(--hud-text); }
+.hud-btn-primary:hover { background-color: rgba(var(--hud-surface-rgb), 0.7); }
+.hud-btn-warning { border: 1px solid var(--hud-accent-warning); background-color: rgba(var(--hud-surface-rgb), 0.5); color: var(--hud-text-warning); }
+.hud-btn-warning:hover { background-color: rgba(var(--hud-surface-rgb), 0.7); }
+.hud-btn-default { border: 1px solid var(--hud-border-color); background-color: rgba(var(--hud-surface-rgb), 0.5); color: var(--hud-text); }
+.hud-btn-default:hover { border-color: var(--hud-accent-primary); }
+
+/* ── Panel modifiers ─────────────────────────────────────────────── */
+.hud-panel-primary { border-color: var(--hud-accent-primary); }
+.hud-panel-danger { border-color: var(--hud-accent-danger); background-color: rgba(30, 10, 10, var(--hud-surface-alpha)); }
+
+/* ── Badge ──────────────────────────────────────────────────────── */
+.hud-badge { border: 1px solid var(--hud-accent-primary); background-color: rgba(var(--hud-surface-rgb), 0.5); color: var(--hud-text); }
+
+/* ── Bar track (recessed status bar groove) ─────────────────────── */
+.hud-bar-track { background-color: rgba(0, 0, 0, 0.5); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4); }
+
+/* ── Divider (tier-colored border) ───────────────────────────────── */
+.hud-divider { border-color: var(--hud-border-color); }
+
+/* ── Inner card (lighter panel for nested elements) ──────────────── */
+.hud-card { border: 1px solid var(--hud-border-color); background-color: rgba(var(--hud-surface-rgb), 0.3); }
+
+/* ── Surface fills (for buttons/inputs that need a tier bg) ───────── */
+.hud-surface-30 { background-color: rgba(var(--hud-surface-rgb), 0.3); }
+.hud-surface-40 { background-color: rgba(var(--hud-surface-rgb), 0.4); }
+.hud-surface-50 { background-color: rgba(var(--hud-surface-rgb), 0.5); }
+
+/* ── Solid accent button (primary action with dark text) ─────────── */
+.hud-btn-solid { border: 1px solid var(--hud-accent-primary); background-color: var(--hud-accent-primary); color: rgb(var(--hud-surface-rgb)); }
+.hud-btn-solid:hover { background-color: var(--hud-accent-highlight); border-color: var(--hud-accent-highlight); }
+
+/* ── Corner bracket frame (L-shaped corners, no full border) ─────── */
+.hud-bracket {
+  position: relative;
+  background-color: rgba(var(--hud-surface-rgb), calc(var(--hud-surface-alpha) * 0.88));
+  backdrop-filter: blur(var(--hud-blur));
+  -webkit-backdrop-filter: blur(var(--hud-blur));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 1px rgba(0, 0, 0, 0.3), 0 1px 4px var(--hud-shadow-color);
+  --bc: var(--hud-accent-primary);
+  --bs: 7px;
+  --bt: 1px;
+  background-image:
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    linear-gradient(var(--bc), var(--bc)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0.05 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right,
+    0 0;
+  background-size:
+    var(--bs) var(--bt), var(--bt) var(--bs),
+    var(--bs) var(--bt), var(--bt) var(--bs),
+    var(--bs) var(--bt), var(--bt) var(--bs),
+    var(--bs) var(--bt), var(--bt) var(--bs),
+    120px 120px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+.hud-bracket-danger { --bc: var(--hud-accent-danger); }
+.hud-bracket-primary { --bc: var(--hud-accent-primary); }
+
+/* ── Floating text (no panel, just readability shadow) ───────────── */
+.hud-floating { text-shadow: 0 0 4px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5); }
+
+/* ── Thin gradient dividers ──────────────────────────────────────── */
+.hud-line-h { height: 1px; background: linear-gradient(to right, transparent, var(--hud-border-color) 15%, var(--hud-border-color) 85%, transparent); }
+.hud-line-v { width: 1px; background: linear-gradient(to bottom, transparent, var(--hud-border-color) 15%, var(--hud-border-color) 85%, transparent); }
+
+/* ── Segmented bar overlay ──────────────────────────────────────── */
+.hud-bar-segmented { position: relative; }
+.hud-bar-segmented::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.4) 3px, rgba(0, 0, 0, 0.4) 4px);
+}
+
+/* ── Diagnostic tick marks ──────────────────────────────────────── */
+.hud-ticks {
+  height: 3px;
+  background-image: repeating-linear-gradient(90deg, var(--hud-border-color) 0, var(--hud-border-color) 1px, transparent 1px, transparent 3px);
+  opacity: 0.4;
+}
+.hud-glow-amber {
+  box-shadow: 0 0 8px rgba(245, 184, 61, 0.12), inset 0 0 0 1px rgba(245, 184, 61, 0.06);
+}
+.hud-glow-red {
+  box-shadow: 0 0 8px rgba(220, 80, 70, 0.12), inset 0 0 0 1px rgba(220, 80, 70, 0.06);
+}
+
+/* CRT scanline overlay for analog-tech feel (wrist unit, etc.).
+   Includes the noise + gradient layers so it can replace hud-panel's
+   background-image without losing texture. */
+.hud-scanlines {
+  background-color: rgba(var(--hud-surface-rgb), 0.6);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.07) 2px, rgba(0, 0, 0, 0.07) 3px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 40%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0.05 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-repeat: repeat, repeat, repeat;
+}
+
+/* --- Touch device adjustments (Android WebView / mobile) --- */
+/* Only bump text-xs (12px) to the 14px accessibility floor. Explicit pixel
+   sizes (text-[8px], text-[9px], etc.) are intentional compact HUD design
+   choices — bumping them to 14px causes severe overflow in the panel layout. */
+@media (pointer: coarse) {
+  .text-xs {
+    font-size: 14px !important;
+  }
+
+  /* 44px minimum touch target for tappable controls */
+  button,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Inline text-link buttons in HUD notifications — secondary controls that
+     don't need the full 44px touch target */
+  .hud-link {
+    min-height: auto;
+    min-width: auto;
+  }
+}
