@@ -1,0 +1,38 @@
+# Frequency Z3R0 — Release Readiness
+
+**Last reviewed:** 2026-12-18  
+**Repository:** mindoblivion/Frequency-Z3R0  
+**Base44 source app:** 6aa896808963e897bf513ee0
+
+## Engineering baseline
+
+- 273 tracked project files imported from the Base44 source tree, plus the repository README.
+- The generated `buildtmp/` directory (54 files, approximately 66.3 MB) was excluded from the source import. It contains intermediate model-generation/build outputs and should be regenerated or selectively promoted only after determining which artifacts are runtime dependencies.
+- Base44 sandbox: `npm run lint` passed and `npm run build` passed on 2026-12-18.
+- `GameSave` entity has owner-only create/read/update/delete rules using the platform-stamped `created_by_id`.
+- The repository has a manual GitHub Actions quality workflow. It is intentionally manual while the portfolio's Actions quota is constrained. Do not report GitHub CI as passed until a workflow run actually executes.
+- No automated unit/integration test suite has been verified in this repository yet.
+
+## Release gates
+
+| Gate | Status | Evidence / next action |
+|---|---|---|
+| Source imported | Complete | 273 project files imported; compare tree against Base44 and preserve excluded generated outputs separately. |
+| Lint | Pass in Base44 | Re-run from a clean clone when Actions capacity is available. |
+| Production web build | Pass in Base44 | Re-run from a clean clone and inspect bundle output. |
+| Game completeness | In progress | Play through full quest/ending paths, party systems, survival loop, and timed-defense loop; identify progression dead ends and missing content. |
+| Save integrity | Partially reviewed | RLS is owner-scoped; add save schema validation, migration tests, corrupt-save recovery, and multi-device conflict policy. |
+| Android wrapper | Not started | Choose Capacitor/native wrapper after input, rendering, audio and lifecycle review. |
+| Physical-device acceptance | Not tested | Test representative Android devices, touch controls, performance, background/resume, audio focus and save persistence. |
+| Production signing | Not started | No production keys created; only prepare signing custody at upload time. |
+| Play Console | Not started | Establish package ID, privacy/data safety declarations, age/content rating, store listing, screenshots, feature graphic and test track. |
+
+## Portfolio-wide creative requirements
+
+- Distinct original 16-bit title music and in-game music, with gameplay music quieter than combat and effects.
+- Procedural graphics, punchy SFX and responsive particles.
+- Clear mobile touch affordances and readable combat feedback.
+
+## Source synchronization
+
+The GitHub repository and Base44 app are separate working copies. Changes in this repository do not automatically update Base44. Treat GitHub as the engineering source for future edits; publish or mirror changes to Base44 deliberately, then validate the live app. Never assume sync occurred without checking the resulting commit/version.
