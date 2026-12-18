@@ -10,6 +10,8 @@
 | `npm test` (music + persistence smoke) | Pass |
 | `npm run lint` | Pass |
 | `npm run build` | Pass |
+| Clean `npm ci --ignore-scripts` + `npm test` + lint + build | Pass; npm audit reported 0 vulnerabilities |
+| Dependency note | npm reports deprecated `three-mesh-bvh@0.7.8` compatibility warning; review before Android packaging |
 | `npm run typecheck` | Fails: broad pre-existing JS/JSX inference and React Three Fiber type diagnostics; isolate and reduce without suppressing genuine errors |
 | Clean clone / `npm ci` in GitHub | Not yet independently run |
 | Android packaging / AAB | Not present |
