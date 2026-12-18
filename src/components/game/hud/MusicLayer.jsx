@@ -31,9 +31,14 @@ export default function MusicLayer() {
   }, [started]);
 
   useEffect(() => {
+    const onIntroStarted = () => setIntroActive(true);
     const onIntroFinished = () => setIntroActive(false);
+    window.addEventListener("frequency:intro-started", onIntroStarted);
     window.addEventListener("frequency:intro-finished", onIntroFinished);
-    return () => window.removeEventListener("frequency:intro-finished", onIntroFinished);
+    return () => {
+      window.removeEventListener("frequency:intro-started", onIntroStarted);
+      window.removeEventListener("frequency:intro-finished", onIntroFinished);
+    };
   }, []);
 
   useEffect(() => {
