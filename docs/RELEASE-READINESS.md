@@ -11,7 +11,7 @@
 - Base44 sandbox: `npm run lint` passed and `npm run build` passed on 2026-12-18.
 - `GameSave` entity has owner-only create/read/update/delete rules using the platform-stamped `created_by_id`.
 - The repository has a manual GitHub Actions quality workflow. It is intentionally manual while the portfolio's Actions quota is constrained. Do not report GitHub CI as passed until a workflow run actually executes.
-- No automated unit/integration test suite has been verified in this repository yet.
+- Automated coverage is currently limited to `tests/music-smoke.mjs` (distinct title/gameplay sequences, mix control and teardown). No gameplay-loop, quest, save/load, progression or backend integration suite has been verified yet.
 
 ## Release gates
 
