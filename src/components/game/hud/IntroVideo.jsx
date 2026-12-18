@@ -27,6 +27,11 @@ export default function IntroVideo() {
     setTimeout(() => setDone(true), FADE_MS);
   };
 
+  // Tell the music layer to stay silent while the cinematic owns the audio mix.
+  useEffect(() => {
+    if (!done) window.dispatchEvent(new Event("frequency:intro-started"));
+  }, [done]);
+
   // try to autoplay with sound; fall back to muted playback + a sound prompt
   useEffect(() => {
     const v = videoRef.current;
