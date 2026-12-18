@@ -57,6 +57,7 @@ import FlaskChip from "./FlaskChip";
 import SettingsOverlay from "./SettingsOverlay";
 import SettingsEffects from "./SettingsEffects";
 import AmbientAudioLayer from "./AmbientAudioLayer";
+import MusicLayer from "./MusicLayer";
 import DevEncounterHarness from "./DevEncounterHarness";
 import ImpactVignette from "./ImpactVignette";
 import StrikeFx from "./StrikeFx";
@@ -130,6 +131,7 @@ export default function HUD() {
     </div>
     <SettingsEffects />
     <AmbientAudioLayer />
+    <MusicLayer />
     <ImpactVignette />
     <StrikeFx />
     <BattleFadeOverlay />
