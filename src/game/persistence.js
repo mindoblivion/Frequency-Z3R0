@@ -65,7 +65,9 @@ export async function saveGame() {
   if (s.combat || s.dialogue) return false;
   const data = snapshot();
 
-  const authed = await base44.auth.isAuthenticated();
+  // Auth service outages must not disable the local save fallback.
+  let authed = false;
+  try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
   if (authed) {
     try {
       const uid = await getUserId();
@@ -94,7 +96,9 @@ export async function saveGame() {
 
 // Returns the saved snapshot, or null for a fresh game.
 export async function loadSave() {
-  const authed = await base44.auth.isAuthenticated();
+  // Auth service outages must not make an existing local save look like a new game.
+  let authed = false;
+  try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
   if (authed) {
     try {
       const uid = await getUserId();
