@@ -65,6 +65,14 @@ export async function saveGame() {
   if (s.combat || s.dialogue) return false;
   const data = snapshot();
 
+  // Write the local recovery copy before any network request so Android page
+  // suspension cannot interrupt the only durable save attempt.
+  let localSaved = false;
+  try {
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    localSaved = true;
+  } catch { /* the authenticated database may still accept the save */ }
+
   // Auth service outages must not disable the local save fallback.
   let authed = false;
   try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
@@ -89,9 +97,16 @@ export async function saveGame() {
   }
 
   // Local fallback (unauthenticated or DB failure)
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+  if (!localSaved) {
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+      localSaved = true;
+    } catch {
+      return false;
+    }
+  }
   dirty = false;
-  return true;
+  return localSaved;
 }
 
 // Returns the saved snapshot, or null for a fresh game.
