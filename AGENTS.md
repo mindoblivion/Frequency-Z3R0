@@ -32,3 +32,18 @@ npx skills add base44/skills
 - Prefer the existing Base44 CLI workflow over adding new npm scripts for Base44-specific tasks.
 - Reuse the existing SDK client and Vite plugin patterns before adding new Base44 integration paths.
 - Run the relevant checks from `package.json` before finishing code changes.
+
+## Shared development toolkit
+Use https://github.com/mindoblivion/game-dev-toolkit and profiles/BASELINE.md. This supplements the Base44-specific instructions above; it does not replace them.
+
+## Tool selection
+- Read the Base44 skill and existing project conventions before modifying SDK, entities, auth or backend behavior.
+- Graphify for mapping the imported source and Base44 service dependencies.
+- Impeccable/Hallmark for focused UI review; Taste for visual direction.
+- Humanizer for crew dialogue and UI copy; Diagram Design for quest, faction and survival-system flows.
+- Last30Days for targeted market research. REA and Scrapling only for authorized/permitted research.
+
+## Project safeguards
+- Preserve the current Base44 deployment and keep GitHub source changes deliberately aligned; repository edits do not automatically publish to Base44.
+- Protect player saves and private save records. Do not expose personal records in research or logs.
+- Do not claim Android/Google Play readiness from a web build alone.
