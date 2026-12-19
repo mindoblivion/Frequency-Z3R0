@@ -1,6 +1,27 @@
 name: Frequency Z3R0 quality gate
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'eslint.config.js'
+      - 'jsconfig.json'
+      - '.github/workflows/quality.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'eslint.config.js'
+      - 'jsconfig.json'
+      - '.github/workflows/quality.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +41,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run test:music
+      - run: npm test
       - run: npm run lint
       - run: npm run build
       - run: npm audit --audit-level=low
