@@ -51,3 +51,9 @@ All four primary Base44 media URLs returned HTTP 200 during this review, but tha
 - No production signing credentials belong in the repository.
 - Auth direction decided Dec 20, 2026: owner chose deletion. The Base44 auth scaffold, cloud `GameSave`, and `@base44/*`/Stripe dependencies were removed; saves are local-only, matching the no-accounts privacy stance (see `docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md`).
 - Wave-3 Blender assets are staged only (`staged-assets/`, fd425c3), not wired into the game.
+
+## 2026-12-20 recheck — auth decision and CI
+
+PR #8 (`6c4847a`) is merged: the Base44 auth scaffold, cloud-save path and related SDK/plugin/unused Stripe dependencies were removed. Saves are local-only, matching the no-accounts privacy stance. The post-change quality gate [50685576138](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50685576138) passed. This does **not** validate the known-failing focused typecheck because `quality.yml` still does not run it.
+
+Current v1 is still a web prototype. The repository has no `android/` wrapper or `capacitor.config.ts`, and its package manifest has no Capacitor dependencies. The release sequence remains: fix/widen the focused typecheck, add gameplay progression and save regressions, localize runtime media for offline use, then choose and implement Android packaging with a stable application ID. Do not call this Play-ready based on the web quality gate.
