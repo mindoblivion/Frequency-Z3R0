@@ -1,6 +1,6 @@
 # Frequency Z3R0 — release audit
 
-**Reviewed:** 2026-12-18  
+**Reviewed:** 2026-12-18; updated 2026-12-20 to reconcile CI/auth status (see below)  
 **Current disposition:** playable web prototype; not an Android or Google Play release candidate.
 
 ## Verified in the Base44 source sandbox
@@ -13,7 +13,7 @@
 | Clean `npm ci --ignore-scripts` + `npm test` + lint + build | Pass; npm audit reported 0 vulnerabilities |
 | Dependency note | npm reports deprecated `three-mesh-bvh@0.7.8` compatibility warning; review before Android packaging |
 | `npm run typecheck` | Fails: broad pre-existing JS/JSX inference and React Three Fiber type diagnostics; isolate and reduce without suppressing genuine errors |
-| Clean clone / `npm ci` in GitHub | Not yet independently run |
+| Clean clone / `npm ci` in GitHub | `.github/workflows/quality.yml` now runs `npm ci`, `npm test`, lint, build and `npm audit` on source-changing pushes/PRs (PR #3, Dec 19); typecheck is excluded (known-failing). Check-run results are not readable through the current GitHub integration, so no CI-green claim is recorded here — verify the latest run in Actions before relying on it |
 | Android packaging / AAB | Not present |
 | Physical-device acceptance | Not performed |
 | Play Console / production signing | Not started |
@@ -39,7 +39,7 @@ All four primary Base44 media URLs returned HTTP 200 during this review, but tha
 
 1. Build a focused type-check strategy: first scope `checkJs` to maintained game modules, add explicit Three/Fiber ref and camera types, and avoid broad `any` or project-wide suppressions.
 2. Add automated tests for save/load migration, quest and ending progression, party combat/timed defense, inventory/equipment, and lifecycle behavior. Current automated coverage is only music and save-version selection smoke tests.
-3. Run a clean GitHub clone install and test/build pipeline when Actions capacity is available; current repo does not yet have independently evidenced CI results.
+3. Confirm the latest `quality.yml` run in GitHub Actions (clean `npm ci` + test/lint/build/audit) and record its run link here; the workflow exists, but its check results could not be read through the integration during the Dec 20 review, so they are not claimed as green in this audit.
 4. Localize/version the runtime art, video, models, and fonts; verify all references in the production bundle.
 5. Decide Android wrapper and application ID, then add reproducible Gradle/Capacitor packaging and a non-production rehearsal build.
 6. Complete physical-device acceptance for touch, safe areas, WebGL performance/thermal behavior, app background/resume, offline save recovery, audio and video playback.
@@ -50,3 +50,5 @@ All four primary Base44 media URLs returned HTTP 200 during this review, but tha
 - `GameSave` create/read/update/delete rules are owner-scoped by `created_by_id`.
 - Local save and settings use browser storage; verify quota/disabled-storage behavior on Android WebView and retain the cloud/local recovery contract.
 - No production signing credentials belong in the repository.
+- Auth direction is an owner decision still pending: the Base44 auth scaffold is live code (see `docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md`); the published privacy policy was corrected Dec 20 to disclose it. Do not delete or keep accounts by default — that call is the owner's.
+- Wave-3 Blender assets are staged only (`staged-assets/`, fd425c3), not wired into the game.

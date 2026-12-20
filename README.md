@@ -28,6 +28,10 @@ npm audit --audit-level=low
 `npm test` runs the music and persistence smoke suites. `npm run
 typecheck` exists but is known-failing and not yet in the CI gate; see
 [docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md](docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md).
+Release state and gates: [RELEASE_AUDIT.md](RELEASE_AUDIT.md) and
+[docs/RELEASE-READINESS.md](docs/RELEASE-READINESS.md). CI
+(`.github/workflows/quality.yml`) runs `npm ci`, test, lint, build and audit
+on source-changing pushes/PRs; docs-only changes do not trigger it.
 
 Baseline on 2026-12-18: Base44 sandbox lint and production build passed. Repository import includes 273 tracked project files plus this README. Generated `buildtmp/` artifacts (about 66 MB) were intentionally excluded; regenerate them from their source tools when needed.
 

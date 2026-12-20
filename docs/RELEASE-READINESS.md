@@ -18,8 +18,8 @@
 | Gate | Status | Evidence / next action |
 |---|---|---|
 | Source imported | Complete | 273 project files imported; compare tree against Base44 and preserve excluded generated outputs separately. |
-| Lint | Pass in Base44 | Re-run from a clean clone when Actions capacity is available. |
-| Production web build | Pass in Base44 | Re-run from a clean clone and inspect bundle output. |
+| Lint | Pass in Base44; in `quality.yml` | Confirm latest Actions run and record link; check results unreadable via integration at Dec 20 review, not claimed green here. |
+| Production web build | Pass in Base44; in `quality.yml` | Confirm latest Actions run, inspect bundle output, record link. |
 | Game completeness | In progress | Play through full quest/ending paths, party systems, survival loop, and timed-defense loop; identify progression dead ends and missing content. |
 | Save integrity | Partially reviewed | RLS is owner-scoped; add save schema validation, migration tests, corrupt-save recovery, and multi-device conflict policy. |
 | Android wrapper | Not started | Choose Capacitor/native wrapper after input, rendering, audio and lifecycle review. |
@@ -41,7 +41,7 @@
 ## Earlier implementation update — December 18, 2026
 
 - Added original procedural chiptune title and exploration themes using Web Audio. The Music and Master settings control the mix; the title theme waits for the intro cinematic to finish; combat ducks the gameplay theme below SFX.
-- A clean lockfile reinstall (`npm ci --ignore-scripts --prefer-offline`) succeeded in the Base44 sandbox. `npm run test:music`, `npm run lint`, and `npm run build` passed. `npm audit --audit-level=low` reports zero vulnerabilities after removing unused `react-quill-new`/`zod` dependencies, applying compatible transitive updates, and upgrading React Router to 7.18.8; the app's declarative routing API still builds. A Base44 checkpoint was created. A clean GitHub Actions run and physical Android test are still outstanding.
+- A clean lockfile reinstall (`npm ci --ignore-scripts --prefer-offline`) succeeded in the Base44 sandbox. `npm run test:music`, `npm run lint`, and `npm run build` passed. `npm audit --audit-level=low` reports zero vulnerabilities after removing unused `react-quill-new`/`zod` dependencies, applying compatible transitive updates, and upgrading React Router to 7.18.8; the app's declarative routing API still builds. A Base44 checkpoint was created. A clean GitHub Actions run was still outstanding at that date (the quality workflow was widened to source changes in PR #3 on Dec 19; confirm and record its latest run); physical Android test remains outstanding.
 - Hardened save fallback so an unavailable Base44 auth service falls back to the local save rather than treating an existing save as a new game. Autosave signatures now include mutable player position, survival, HP, progression and equipment state; background/pagehide events trigger a best-effort flush, and each save writes its local recovery copy before attempting the remote database. External runtime dependencies still include title art, intro video and player/Warden GLBs served from Base44 media URLs. See [ASSET-INVENTORY.md](ASSET-INVENTORY.md); localize and validate these assets before standalone Android packaging.
 
 ## Source synchronization
