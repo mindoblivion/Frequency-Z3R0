@@ -11,7 +11,10 @@ export default defineConfig({
       legacySDKImports: process.env.BASE44_LEGACY_SDK_IMPORTS === 'true',
       hmrNotifier: true,
       navigationNotifier: true,
-      analyticsTracker: true,
+      // Analytics tracking disabled: privacy policy states no accounts /
+      // no collection, so the scaffold tracker must not ship enabled.
+      // Re-enable only with a matching privacy/Data-safety disclosure.
+      analyticsTracker: false,
       visualEditAgent: true
     }),
     react(),
