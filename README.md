@@ -1,6 +1,6 @@
 # Frequency Z3R0
 
-A 3D survival and party-action RPG with exploration, party combat, timed defense, faction reputation, quests and endings, survival systems, equipment, perks, attributes, skill trees, persistent saves, crew dialogue, and procedural ambient audio.
+A 3D party-action RPG prototype: explore, fight with a crew, take quests, and build your character with perks and equipment. Saves persist between sessions.
 
 ## Project locations
 
