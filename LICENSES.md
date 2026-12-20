@@ -20,12 +20,8 @@ file, not verified determinations.
 - Procedural music/ambience/VFX — original code, no external license
 
 ## Dependencies to verify (package.json, 2026-12-18)
-- @base44/sdk, @base44/vite-plugin — Base44 platform packages; confirm
-  license + whether they may ship in a paid standalone Android build.
-  This is the single biggest licensing question in the repo.
-- @stripe/react-stripe-js, @stripe/stripe-js — present but no `stripe`
-  usage found in source search 2026-12-18; if unused, remove (also a
-  Play payments-policy surface if ever wired for digital goods).
+- @base44/sdk, @base44/vite-plugin — REMOVED Dec 20, 2026 with the auth scaffold; no longer shipped.
+- @stripe/react-stripe-js, @stripe/stripe-js — REMOVED Dec 20, 2026 (unused).
 - three, @react-three/fiber, @react-three/drei, meshoptimizer — verify
   (expected MIT; meshoptimizer library itself is MIT, confirm npm pkg).
 - Radix UI, React, Vite, Tailwind, lucide-react, framer-motion, etc. —

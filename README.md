@@ -5,9 +5,12 @@ A 3D party-action RPG prototype: explore, fight with a crew, take quests, and bu
 ## Project locations
 
 - **GitHub source:** https://github.com/mindoblivion/Frequency-Z3R0
-- **Live Base44 app:** https://app.base44.com/apps/6aa896808963e897bf513ee0/editor/preview
-
-The game source has been imported from the Base44 app into this repository. The Base44 app remains the live playable deployment; source changes made in this repository are not automatically synchronized back to Base44. Keep the two environments deliberately aligned when publishing.
+The game source was imported from a Base44 app into this repository;
+GitHub is now the engineering source of truth. The game has no
+accounts: the Base44 auth scaffold was deleted Dec 20, 2026 and saves
+are local-storage only. Runtime art/video/models still resolve from
+Base44-hosted media URLs pending localization (see
+docs/ASSET-INVENTORY.md).
 
 ## Local development
 
@@ -43,6 +46,6 @@ This is a substantial playable prototype, not yet an Android/Google Play release
 
 - Distinct original 16-bit title and gameplay music; keep gameplay music below combat and effects.
 - Procedural graphics, punchy sound effects, and responsive particles where appropriate.
-- Keep personal save records private and owner-scoped.
+- Saves are local-only; keep them private on-device.
 - Never commit credentials, signing keys, or production secrets.
 - Physical-device and Play Console gates remain open until evidence is recorded.

@@ -9,7 +9,7 @@
 - 273 tracked project files imported from the Base44 source tree, plus the repository README.
 - The generated `buildtmp/` directory (54 files, approximately 66.3 MB) was excluded from the source import. It contains intermediate model-generation/build outputs and should be regenerated or selectively promoted only after determining which artifacts are runtime dependencies.
 - Base44 sandbox: `npm run lint` passed and `npm run build` passed on 2026-12-18.
-- `GameSave` entity has owner-only create/read/update/delete rules using the platform-stamped `created_by_id`.
+- Saves are local-storage only; no accounts or cloud save (auth scaffold deleted Dec 20, 2026).
 - `.github/workflows/quality.yml` runs on push to main, on pull requests, and manually: `npm ci`, `npm test` (music + persistence smoke), lint, build, and `npm audit`. It does not run typecheck (known-failing; see AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md).
 - Automated coverage is `tests/music-smoke.mjs` plus `tests/persistence-smoke.mjs`. No gameplay-loop, quest-to-boss-to-ending, or backend integration suite has been verified yet.
 
@@ -21,7 +21,7 @@
 | Lint | Pass in Base44; in `quality.yml` | Confirm latest Actions run and record link; check results unreadable via integration at Dec 20 review, not claimed green here. |
 | Production web build | Pass in Base44; in `quality.yml` | Confirm latest Actions run, inspect bundle output, record link. |
 | Game completeness | In progress | Play through full quest/ending paths, party systems, survival loop, and timed-defense loop; identify progression dead ends and missing content. |
-| Save integrity | Partially reviewed | RLS is owner-scoped; add save schema validation, migration tests, corrupt-save recovery, and multi-device conflict policy. |
+| Save integrity | Partially reviewed | Local-only save; add save schema validation, migration tests, and corrupt-save recovery. |
 | Android wrapper | Not started | Choose Capacitor/native wrapper after input, rendering, audio and lifecycle review. |
 | Physical-device acceptance | Not tested | Test representative Android devices, touch controls, performance, background/resume, audio focus and save persistence. |
 | Production signing | Not started | No production keys created; only prepare signing custody at upload time. |
@@ -35,7 +35,7 @@
 
 ## Latest implementation update — December 20, 2026
 
-- Auth-scaffold/typecheck audit recorded in [AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md](AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md): the Base44 auth scaffold is live code (provider + auth routes + cloud `GameSave` when signed in), which contradicts the no-accounts privacy stance. Owner decision pending: delete the scaffold (offline) or keep accounts with full disclosure. Interim privacy wording corrected Dec 20.
+- Auth scaffold deleted Dec 20, 2026 at the owner's decision (see [AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md](AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md)): provider, auth routes/pages, MFA, cloud `GameSave`, and `@base44/*`/Stripe dependencies removed; saves are local-only, matching the no-accounts privacy stance.
 - Wave-3 Blender assets staged as a zip under `staged-assets/` with README/license addendum (fd425c3); not wired into the game.
 
 ## Earlier implementation update — December 18, 2026
