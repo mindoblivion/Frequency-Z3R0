@@ -1,18 +1,13 @@
-// Save/load persistence on Base44 storage (one record per user, "main" slot).
+// Save/load persistence in local storage only (no accounts, "main" slot).
 // Snapshots the shared store + player position; auto-saves when quests,
 // reputation, or flags change, on a 60s timer, but never mid-combat or
 // mid-dialogue. The store is untouched — this module only reads it.
-import { base44 } from "@/api/base44Client";
 import { getState, subscribe } from "./store";
 import { playerPosition } from "./playerRef";
-import { chooseNewestSave } from "./saveVersion";
 
-const SLOT = "main";
 const AUTOSAVE_MS = 60000;
 const LOCAL_KEY = "freqz3r0_save_main";
 
-let saveId = null;
-let userId = null;
 let dirty = false;
 let started = false;
 let lastSig = "";
@@ -51,95 +46,34 @@ const snapshot = () => {
   };
 };
 
-async function getUserId() {
-  if (!userId) {
-    const me = await base44.auth.me();
-    userId = me.id;
-  }
-  return userId;
-}
 
-// Returns true if a save was written, false when skipped (combat/dialogue).
-// Authenticated users save to the database; unauthenticated users fall back
-// to localStorage so the game is playable (and savable) without login.
+// Returns true if a save was written, false when skipped (combat/dialogue)
+// or when local storage is unavailable/full.
 export async function saveGame() {
   const s = getState();
   if (s.combat || s.dialogue) return false;
   const data = snapshot();
-
-  // Write the local recovery copy before any network request so Android page
-  // suspension cannot interrupt the only durable save attempt.
-  let localSaved = false;
   try {
     localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-    localSaved = true;
-  } catch { /* the authenticated database may still accept the save */ }
-
-  // Auth service outages must not disable the local save fallback.
-  let authed = false;
-  try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
-  if (authed) {
-    try {
-      const uid = await getUserId();
-      if (!saveId) {
-        const existing = await base44.entities.GameSave.filter({ slot: SLOT, created_by_id: uid }, "-updated_date", 5);
-        saveId = existing[0]?.id || null;
-      }
-      if (saveId) {
-        await base44.entities.GameSave.update(saveId, { data });
-      } else {
-        const rec = await base44.entities.GameSave.create({ slot: SLOT, data });
-        saveId = rec.id;
-      }
-      dirty = false;
-      return true;
-    } catch {
-      // DB write failed — fall through to localStorage
-    }
-  }
-
-  // Local fallback (unauthenticated or DB failure)
-  if (!localSaved) {
-    try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
-      localSaved = true;
-    } catch {
-      return false;
-    }
+  } catch {
+    return false;
   }
   dirty = false;
-  return localSaved;
+  return true;
 }
 
 // Returns the saved snapshot, or null for a fresh game.
 export async function loadSave() {
-  // Read the recovery copy first. A previous database outage may have left it
-  // newer than the cloud record, so never blindly prefer any cloud result.
-  let localSave = null;
   try {
     const local = localStorage.getItem(LOCAL_KEY);
     if (local) {
       const parsed = JSON.parse(local);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) localSave = parsed;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
     }
   } catch {
-    // localStorage unavailable or malformed — try the authenticated copy.
+    // localStorage unavailable or malformed — start fresh.
   }
-
-  // Auth service outages must not make an existing local save look like a new game.
-  let authed = false;
-  try { authed = await base44.auth.isAuthenticated(); } catch { /* use local storage */ }
-  if (authed) {
-    try {
-      const uid = await getUserId();
-      const list = await base44.entities.GameSave.filter({ slot: SLOT, created_by_id: uid }, "-updated_date", 5);
-      return chooseNewestSave(localSave, list[0]?.data || null);
-    } catch {
-      // DB read failed — return the recovery copy below.
-    }
-  }
-
-  return localSave;
+  return null;
 }
 
 // Detect store changes immediately and mutable player-position changes on the

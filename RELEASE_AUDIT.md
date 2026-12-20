@@ -47,8 +47,7 @@ All four primary Base44 media URLs returned HTTP 200 during this review, but tha
 
 ## Security and save handling
 
-- `GameSave` create/read/update/delete rules are owner-scoped by `created_by_id`.
-- Local save and settings use browser storage; verify quota/disabled-storage behavior on Android WebView and retain the cloud/local recovery contract.
+- Local save and settings use browser storage only; verify quota/disabled-storage behavior on Android WebView.
 - No production signing credentials belong in the repository.
-- Auth direction is an owner decision still pending: the Base44 auth scaffold is live code (see `docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md`); the published privacy policy was corrected Dec 20 to disclose it. Do not delete or keep accounts by default — that call is the owner's.
+- Auth direction decided Dec 20, 2026: owner chose deletion. The Base44 auth scaffold, cloud `GameSave`, and `@base44/*`/Stripe dependencies were removed; saves are local-only, matching the no-accounts privacy stance (see `docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md`).
 - Wave-3 Blender assets are staged only (`staged-assets/`, fd425c3), not wired into the game.

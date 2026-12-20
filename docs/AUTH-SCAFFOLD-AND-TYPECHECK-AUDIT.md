@@ -4,7 +4,7 @@
 running cloned code needs the owner's execution-risk approval).
 **Main:** fd425c3. **Issue:** #1 (offline-ready vertical slice).
 
-## Finding: the auth scaffold is live code, not dead weight
+## Finding (pre-deletion): the auth scaffold was live code, not dead weight
 
 The privacy policy (game-privacy/frequency-zero) states the prototype
 has no accounts and that Base44 components "are not used to offer
@@ -28,7 +28,16 @@ accounts". The source contradicts that today:
   runtime/build dependencies (analytics tracker already disabled in
   `vite.config.js` to match the no-collection stance).
 
-## Decision needed (owner)
+## Decision (owner, Dec 20, 2026): delete the scaffold
+
+The owner chose option 1 below. The scaffold files were deleted,
+`App.jsx` unwrapped, `persistence.js` made localStorage-only, and
+`@base44/sdk` + `@base44/vite-plugin` (plus unused Stripe packages)
+dropped. Existing signed-in Base44 cloud saves no longer sync; the
+local recovery copy (`freqz3r0_save_main`) is the save. The audit
+below is retained as the record of what was removed.
+
+## Options considered
 
 Two coherent end states; the current middle state is the problem:
 
