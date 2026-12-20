@@ -1,6 +1,6 @@
 # Frequency Z3R0 — Release Readiness
 
-**Last reviewed:** 2026-12-18  
+**Last reviewed:** 2026-12-20  
 **Repository:** mindoblivion/Frequency-Z3R0  
 **Base44 source app:** 6aa896808963e897bf513ee0
 
@@ -10,8 +10,8 @@
 - The generated `buildtmp/` directory (54 files, approximately 66.3 MB) was excluded from the source import. It contains intermediate model-generation/build outputs and should be regenerated or selectively promoted only after determining which artifacts are runtime dependencies.
 - Base44 sandbox: `npm run lint` passed and `npm run build` passed on 2026-12-18.
 - `GameSave` entity has owner-only create/read/update/delete rules using the platform-stamped `created_by_id`.
-- The repository has a manual GitHub Actions quality workflow. It is intentionally manual while the portfolio's Actions quota is constrained. Do not report GitHub CI as passed until a workflow run actually executes.
-- Automated coverage is currently limited to `tests/music-smoke.mjs` (distinct title/gameplay sequences, mix control and teardown). No gameplay-loop, quest, save/load, progression or backend integration suite has been verified yet.
+- `.github/workflows/quality.yml` runs on push to main, on pull requests, and manually: `npm ci`, `npm test` (music + persistence smoke), lint, build, and `npm audit`. It does not run typecheck (known-failing; see AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md).
+- Automated coverage is `tests/music-smoke.mjs` plus `tests/persistence-smoke.mjs`. No gameplay-loop, quest-to-boss-to-ending, or backend integration suite has been verified yet.
 
 ## Release gates
 
@@ -33,7 +33,12 @@
 - Procedural graphics, punchy SFX and responsive particles.
 - Clear mobile touch affordances and readable combat feedback.
 
-## Latest implementation update — December 18, 2026
+## Latest implementation update — December 20, 2026
+
+- Auth-scaffold/typecheck audit recorded in [AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md](AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md): the Base44 auth scaffold is live code (provider + auth routes + cloud `GameSave` when signed in), which contradicts the no-accounts privacy stance. Owner decision pending: delete the scaffold (offline) or keep accounts with full disclosure. Interim privacy wording corrected Dec 20.
+- Wave-3 Blender assets staged as a zip under `staged-assets/` with README/license addendum (fd425c3); not wired into the game.
+
+## Earlier implementation update — December 18, 2026
 
 - Added original procedural chiptune title and exploration themes using Web Audio. The Music and Master settings control the mix; the title theme waits for the intro cinematic to finish; combat ducks the gameplay theme below SFX.
 - A clean lockfile reinstall (`npm ci --ignore-scripts --prefer-offline`) succeeded in the Base44 sandbox. `npm run test:music`, `npm run lint`, and `npm run build` passed. `npm audit --audit-level=low` reports zero vulnerabilities after removing unused `react-quill-new`/`zod` dependencies, applying compatible transitive updates, and upgrading React Router to 7.18.8; the app's declarative routing API still builds. A Base44 checkpoint was created. A clean GitHub Actions run and physical Android test are still outstanding.
