@@ -19,11 +19,15 @@ npm run dev
 ## Validation
 
 ```bash
-npm run test:music
+npm test
 npm run lint
 npm run build
 npm audit --audit-level=low
 ```
+
+`npm test` runs the music and persistence smoke suites. `npm run
+typecheck` exists but is known-failing and not yet in the CI gate; see
+[docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md](docs/AUTH-SCAFFOLD-AND-TYPECHECK-AUDIT.md).
 
 Baseline on 2026-12-18: Base44 sandbox lint and production build passed. Repository import includes 273 tracked project files plus this README. Generated `buildtmp/` artifacts (about 66 MB) were intentionally excluded; regenerate them from their source tools when needed.
 
