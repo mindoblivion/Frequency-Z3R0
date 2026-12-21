@@ -81,3 +81,6 @@ Draft PR #10 now also prevents a stalled Base44 intro-video request from trappin
 ## 2026-12-21 offline title and intro resilience merged
 
 PR #10 merged to main as `aaf9a1652acac7cb1115ef85a87123a8058345ca`. The title screen now renders a procedural CSS/grid fallback when the hosted key-art image fails. The intro cinematic also has a 15-second load timeout that advances through the existing fade path to the title if the remote video never becomes playable. The pull-request quality run [50889937410](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50889937410) passed clean npm install, tests, lint, production build and low-severity dependency audit. This validates the configured web quality suite only; it does not validate offline playback, remote GLB availability, Android packaging or physical-device behavior. Player/Warden GLBs and the generic Wix image fallback remain external runtime dependencies.
+
+
+Post-merge mainline quality run [50890124250](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50890124250) also completed successfully on the merge commit. The configured web checks are therefore green on both the PR head and mainline merge. Offline media localization, the broad typecheck backlog, Android wrapper and device/Play gates remain outstanding.
