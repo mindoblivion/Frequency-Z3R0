@@ -76,3 +76,8 @@ Draft PR #10 (`fix/offline-title-art-fallback`, commit `4cff23e44cc19792a24f9b80
 ## 2026-12-21 intro-video stall protection
 
 Draft PR #10 now also prevents a stalled Base44 intro-video request from trapping the player behind the full-screen loading overlay. `IntroVideo.jsx` gives the cinematic 15 seconds to reach a playable state, then uses the existing fade/finish path to reveal the title screen. Manual skip and normal playback are unchanged. Latest PR head: `4b6c4917367d41b8201a8c25f839bbe234e500cf`. This is source-reviewed only; no local build/test or CI run has been reported for the latest head. The player/Warden GLBs and generic Wix image fallback remain external, and Frequency Z3R0 remains web-only.
+
+
+## 2026-12-21 offline title and intro resilience merged
+
+PR #10 merged to main as `aaf9a1652acac7cb1115ef85a87123a8058345ca`. The title screen now renders a procedural CSS/grid fallback when the hosted key-art image fails. The intro cinematic also has a 15-second load timeout that advances through the existing fade path to the title if the remote video never becomes playable. The pull-request quality run [50889937410](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50889937410) passed clean npm install, tests, lint, production build and low-severity dependency audit. This validates the configured web quality suite only; it does not validate offline playback, remote GLB availability, Android packaging or physical-device behavior. Player/Warden GLBs and the generic Wix image fallback remain external runtime dependencies.
