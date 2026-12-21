@@ -1,9 +1,9 @@
-// Resolve local recovery copies against the authenticated cloud save.
-// Older saves without a timestamp remain compatible (timestamp 0).
-export function chooseNewestSave(localSave, cloudSave) {
-  if (!localSave) return cloudSave || null;
-  if (!cloudSave) return localSave;
-  const localTime = Number.isFinite(localSave.savedAt) ? localSave.savedAt : 0;
-  const cloudTime = Number.isFinite(cloudSave.savedAt) ? cloudSave.savedAt : 0;
-  return localTime > cloudTime ? localSave : cloudSave;
+// Resolve competing local save snapshots by timestamp.
+// Older snapshots without a valid timestamp remain compatible (timestamp 0).
+export function chooseNewestSave(firstSave, secondSave) {
+  if (!firstSave) return secondSave || null;
+  if (!secondSave) return firstSave;
+  const firstTime = Number.isFinite(firstSave.savedAt) ? firstSave.savedAt : 0;
+  const secondTime = Number.isFinite(secondSave.savedAt) ? secondSave.savedAt : 0;
+  return firstTime > secondTime ? firstSave : secondSave;
 }
