@@ -71,3 +71,8 @@ PR #9 merged as `bcb100de10186b73c2f46012065e4c72f8851fe4`. The timestamp select
 ## 2026-12-21 offline title-card resilience
 
 Draft PR #10 (`fix/offline-title-art-fallback`, commit `4cff23e44cc19792a24f9b808463a562804e5328`) adds a procedural CSS/grid title-card when the Base44-hosted key-art PNG fails to load, so the start controls remain available during an image-host outage or offline launch. This is a narrow fallback only: the intro video and player/Warden GLBs still use Base44-hosted URLs, and the generic Wix fallback image is external. Localize those assets and verify provenance/dependencies before claiming offline Android readiness. PR #10 is draft; no local build/test was run and it must not be merged until quality and device checks pass.
+
+
+## 2026-12-21 intro-video stall protection
+
+Draft PR #10 now also prevents a stalled Base44 intro-video request from trapping the player behind the full-screen loading overlay. `IntroVideo.jsx` gives the cinematic 15 seconds to reach a playable state, then uses the existing fade/finish path to reveal the title screen. Manual skip and normal playback are unchanged. Latest PR head: `4b6c4917367d41b8201a8c25f839bbe234e500cf`. This is source-reviewed only; no local build/test or CI run has been reported for the latest head. The player/Warden GLBs and generic Wix image fallback remain external, and Frequency Z3R0 remains web-only.
