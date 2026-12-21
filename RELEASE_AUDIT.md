@@ -66,3 +66,8 @@ The current mainline quality gate `50686091962` on commit `b08cb4ea7393e0e6fa0d5
 ## 2026-12-21 local save selection regression coverage
 
 PR #9 merged as `bcb100de10186b73c2f46012065e4c72f8851fe4`. The timestamp selector documentation now describes competing local snapshots rather than the removed cloud-save path. The persistence smoke suite now explicitly covers non-numeric timestamps and deterministic equal-timestamp ties. Pull-request quality run [50748375684](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50748375684) passed `npm ci`, tests, lint, production build and low-severity dependency audit. The underlying selector behavior was not changed. Remaining release gates above are unchanged: remote media, broader typecheck, Android wrapper, gameplay/save coverage, device acceptance and Play Console work.
+
+
+## 2026-12-21 offline title-card resilience
+
+Draft PR #10 (`fix/offline-title-art-fallback`, commit `4cff23e44cc19792a24f9b808463a562804e5328`) adds a procedural CSS/grid title-card when the Base44-hosted key-art PNG fails to load, so the start controls remain available during an image-host outage or offline launch. This is a narrow fallback only: the intro video and player/Warden GLBs still use Base44-hosted URLs, and the generic Wix fallback image is external. Localize those assets and verify provenance/dependencies before claiming offline Android readiness. PR #10 is draft; no local build/test was run and it must not be merged until quality and device checks pass.
