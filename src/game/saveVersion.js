@@ -1,5 +1,5 @@
-// Resolve local recovery copies against the authenticated cloud save.
-// Older saves without a timestamp remain compatible (timestamp 0).
+// Resolve competing local save snapshots by timestamp.
+// Older snapshots without a valid timestamp remain compatible (timestamp 0).
 export function chooseNewestSave(localSave, cloudSave) {
   if (!localSave) return cloudSave || null;
   if (!cloudSave) return localSave;
