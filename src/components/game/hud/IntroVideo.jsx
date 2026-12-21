@@ -5,10 +5,11 @@
 // blocks it, playback falls back to muted and a "tap to enable sound"
 // prompt appears. A loading spinner covers buffering instead of a blank
 // screen, and a load error skips straight to the title.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SRC = "https://media.base44.com/videos/public/6aa09cc0fce218cfd0eec03e/aa2ef5b9f_lv_0_20260909074055.mp4";
 const FADE_MS = 600;
+const INTRO_LOAD_TIMEOUT_MS = 15000;
 
 export default function IntroVideo() {
   const videoRef = useRef();
@@ -19,13 +20,13 @@ export default function IntroVideo() {
   const [ready, setReady] = useState(false);
   const [audioBlocked, setAudioBlocked] = useState(false);
 
-  const finish = () => {
+  const finish = useCallback(() => {
     if (fading || done) return;
     try { sessionStorage.setItem("fz_introSeen", "1"); } catch { /* sessionStorage unavailable */ }
     window.dispatchEvent(new Event("frequency:intro-finished"));
     setFading(true);
     setTimeout(() => setDone(true), FADE_MS);
-  };
+  }, [done, fading]);
 
   // Tell the music layer to stay silent while the cinematic owns the audio mix.
   useEffect(() => {
@@ -42,6 +43,14 @@ export default function IntroVideo() {
     });
   }, [done]);
 
+  // A stalled remote video must not trap the player on the loading screen.
+  // Give the cinematic a short chance to load, then fall through to the title.
+  useEffect(() => {
+    if (done || ready) return;
+    const timeoutId = window.setTimeout(finish, INTRO_LOAD_TIMEOUT_MS);
+    return () => window.clearTimeout(timeoutId);
+  }, [done, ready, finish]);
+
   // Keyboard skip: Enter/Space/Esc lets keyboard-only agents (and players who
   // never click Skip) clear the intro so the game becomes reachable.
   useEffect(() => {
@@ -55,7 +64,7 @@ export default function IntroVideo() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [done]);
+  }, [done, finish]);
 
   const enableSound = () => {
     const v = videoRef.current;
